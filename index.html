@@ -1,1 +1,313 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA K IB - Portfolio</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #3a0808, #0a0505 80%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background: #110c0c;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(255, 30, 30, 0.25);
+            border: 1px solid rgba(255, 50, 50, 0.2);
+            position: relative;
+        }
+
+        .banner {
+            height: 170px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), #110c0c), 
+                        url('banner.jpg') center/cover, 
+                        linear-gradient(135deg, #2b0505, #0f0505);
+            position: relative;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: rgba(25, 20, 20, 0.85);
+            color: #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background: #e62e2e;
+            color: #fff;
+            border-color: #ff4d4d;
+            box-shadow: 0 0 12px rgba(230, 46, 46, 0.6);
+        }
+
+        .banner-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+            color: #ff3333;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+            letter-spacing: 2px;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+
+        .profile-section {
+            padding: 0 25px 25px;
+            margin-top: -55px;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff2a2a;
+            box-shadow: 0 0 20px rgba(255, 42, 42, 0.6);
+            background: #1a0505;
+        }
+
+        .badges {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1c1616;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            top: -15px;
+            left: -10px;
+        }
+
+        .badges i {
+            font-size: 13px;
+        }
+
+        .name {
+            font-size: 26px;
+            font-weight: 800;
+            color: #ff3b3b;
+            letter-spacing: 1.5px;
+            margin-top: 5px;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: #b0a8a8;
+            letter-spacing: 2px;
+            margin-top: 4px;
+            font-family: monospace;
+            min-height: 16px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, rgba(255, 59, 59, 0.4), transparent);
+            margin: 18px 0;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ff4747;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .about-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #cccccc;
+        }
+
+        .about-text strong {
+            color: #ffffff;
+        }
+
+        .highlight {
+            color: #ff4747;
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill-box {
+            width: 44px;
+            height: 44px;
+            background: #1a1414;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-3px);
+            border-color: #ff3b3b;
+            box-shadow: 0 5px 15px rgba(255, 59, 59, 0.3);
+        }
+
+        .connection-card {
+            background: #181313;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .connection-card:hover {
+            border-color: #5865F2;
+            background: #1e1926;
+        }
+
+        .conn-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .discord-server-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #5865F2;
+        }
+
+        .conn-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .conn-info span {
+            font-size: 11px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="banner">
+            <div class="nav-buttons">
+                <button class="nav-btn active">Explore</button>
+                <button class="nav-btn">Stats</button>
+                <button class="nav-btn">Gallery</button>
+            </div>
+            <div class="banner-title">SA K IB</div>
+        </div>
+
+        <div class="profile-section">
+            <div class="avatar-wrapper">
+                <img src="https://discordapp.com" alt="SA K IB" class="avatar">
+            </div>
+
+            <div class="badges">
+                <i class="fa-solid fa-code" style="color: #4da6ff;"></i>
+                <i class="fa-solid fa-gem" style="color: #a64dff;"></i>
+                <i class="fa-solid fa-star" style="color: #ffcc00;"></i>
+            </div>
+
+            <h1 class="name">SA K IB</h1>
+            <p class="tagline" id="typing-text"></p>
+
+            <div class="divider"></div>
+
+            <div class="section-title">ABOUT ME</div>
+            <p class="about-text">
+                <strong>I'm SA K IB</strong><br>
+                A passionate developer focused on Web Development, Discord Bot Development, and Gaming Tools. I enjoy building powerful systems, clean user experiences, and unique projects that stand out.<br><br>
+                <span class="highlight">Come join</span> my Discord server and connect with me to explore projects, gaming, and new tech together.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="section-title">SKILLS</div>
+            <div class="skills-grid">
+                <div class="skill-box" title="HTML5"><i class="fa-brands fa-html5" style="color: #e34f26;"></i></div>
+                <div class="skill-box" title="CSS3"><i class="fa-brands fa-css3-alt" style="color: #1572b6;"></i></div>
+                <div class="skill-box" title="JavaScript"><i class="fa-brands fa-js" style="color: #f7df1e;"></i></div>
+                <div class="skill-box" title="Node.js"><i class="fa-brands fa-node-js" style="color: #339933;"></i></div>
+                <div class="skill-box" title="Python"><i class="fa-brands fa-python" style="color: #3776ab;"></i></div>
+                <div class="skill-box" title="React"><i class="fa-brands fa-react" style="color: #61dafb;"></i></div>
+                <div class="skill-box" title="Tailwind"><i class="fa-solid fa-wind" style="color: #38bdf8;"></i></div>
+                <div class="skill-box" title="C# / C++"><i class="fa-solid fa-code" style="color: #9b4f96;"></i></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section-title">CONNECTIONS</div>
+            <a href="https://discord.com" target="_blank" class="connection-card">
+                <div class="conn-left">
+                    <img src="https://discordapp.com" alt="Server" class="discord-server-icon">
+                    <div class="conn-info">
+                        <h4>SA K IB's Discord Server</h4>
+                        <span>Server ID: 1488282275756900402</span>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square" style="color: #888;"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const text = "BE THE BEST YOU NEED THE BEST_";
+        let index = 0;
+        const speed = 80;
+
+        function typeWriter() {
